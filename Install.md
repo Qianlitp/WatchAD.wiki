@@ -18,8 +18,6 @@ docker-compose up
 
 ![Architecture_lite](https://raw.githubusercontent.com/0Kee-Team/WatchAD/master/images/Architecture_lite.png)
 
-
-
 ### 项目依赖
 
 在项目根目录下执行：
@@ -85,6 +83,7 @@ python3 WatchAD.py --install -d 360.cn -s dc01.360.cn -u admin -p password
 1. 所有存储相关的依赖都正确安装和配置
 2. 能够访问安装时指定的LDAP Server
 3. supervisor正确安装可使用
+4. 正确安装python3.6，且存在 /usr/bin/python3 软连接
 
 ## 启动
 
@@ -96,4 +95,5 @@ python3 WatchAD.py --start
 
 ## 生产环境部署
 
-WatchAD依赖了rabbitmq、logstash、elasticsearch、redis和mongo，如果你想使用现有的存储服务和MQ等，请修改 `{project_home}/settings/database_config.py` 配置信息，数据管道Logstash的配置可参考 `{project_home}/settings/logstash/logstash.conf` ，实际的配置需要根据你的环境更改，有问题可发邮件或者提issue。
+WatchAD依赖了rabbitmq、logstash、elasticsearch、redis和mongo，如果你想使用现有的存储服务和MQ等，请直接修改 `{project_home}/settings/database_config.py` 配置信息，数据管道`Logstash`的配置可参考 `{project_home}/settings/logstash/logstash.conf` ，实际的配置需要根据你的架构环境更改。
+
