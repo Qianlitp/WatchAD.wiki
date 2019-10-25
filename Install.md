@@ -18,6 +18,8 @@ docker-compose up
 
 ![Architecture_lite](https://raw.githubusercontent.com/0Kee-Team/WatchAD/master/images/Architecture_lite.png)
 
+> 使用docker启动的环境只能用于临时测试，如果需要线上部署，请修改配置`{project_home}/settings/database_config.py`将各个服务地址替换为你的实际内网服务地址。
+
 ### 项目依赖
 
 在项目根目录下执行：
