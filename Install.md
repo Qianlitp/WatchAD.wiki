@@ -26,6 +26,12 @@ docker-compose up
 pip3 install -r requirements.txt
 ```
 
+## 开启审核
+
+我们的分析基础是**所有域控**的**所有事件日志**，所以首先需要打开域控上的安全审核选项，让域控记录所有类型的事件日志。这里以 windows server 2008为例，在 **本地安全策略** -> **安全设置** -> **本地策略** -> **审核策略**，打开所有审核选项：
+
+![open_audit](https://raw.githubusercontent.com/0Kee-Team/WatchAD/master/images/open_audit.png)
+
 ## 安装winlogbeat
 
 首先，打开我们提供的配置文件 `{project_home}/settings/winlogbeat/winlogbeat.yml` ，修改`output.logstash` 的 `hosts`字段值为你安装Logstash的IP和端口（默认5044），假设你安装Logstash的IP为10.10.10.10，此时配置文件为：
@@ -44,6 +50,12 @@ output.logstash:
 解压之后，使用刚才修改的配置文件 `winlogbeat.yml `替换掉原本默认的配置文件 `winlogbeat.yml `。
 
 接下来按照官网的[教程](https://www.elastic.co/guide/en/beats/winlogbeat/current/winlogbeat-installation.html)正常安装即可。
+
+
+
+> **注意！事件日志并不会在各个域控之间同步，所以我们必须收集所有域控的所有事件日志，否则会产生误报和漏报。**
+
+
 
 ## 初始化引擎
 
