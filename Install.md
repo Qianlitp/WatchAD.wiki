@@ -51,7 +51,7 @@ After decompressing, replace the original default configuration file `winlogbeat
 
 Then follow the official website [tutorial](https://www.elastic.co/guide/en/beats/winlogbeat/current/winlogbeat-installation.html) to install normally.
 
-> **Attention! The event log is not synchronized between domain controllers, so we must collect all event logs for all domain controllers, otherwise false positives and false negatives will occur. **
+> **Attention! The event log is not synchronized between domain controllers, so we must collect all event logs for all domain controllers, otherwise false positives and false negatives will occur.**
 
 
 
